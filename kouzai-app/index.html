@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>鋼材切断 割付プランナー</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="定尺・刃厚・トリムと切寸リストから必要本数と割付を計算するローカルWebアプリ" />
+</head>
+<body>
+  <header>
+    <h1>鋼材切断 割付プランナー</h1>
+    <p>定尺・刃厚・トリム・切寸（数量）を入力 → 計算。ローカルで動作（通信不要）。</p>
+  </header>
+
+  <main>
+    <section class="inputs">
+      <div class="grid">
+        <label>定尺長さ StockLen (mm)
+          <input id="stockLen" type="number" min="1" step="1" value="6000" />
+        </label>
+        <label>刃厚 Kerf (mm)
+          <input id="kerf" type="number" min="0" step="0.1" value="3" />
+        </label>
+        <label>頭トリム TrimHead (mm)
+          <input id="trimHead" type="number" min="0" step="1" value="0" />
+        </label>
+        <label>尻トリム TrimTail (mm)
+          <input id="trimTail" type="number" min="0" step="1" value="0" />
+        </label>
+      </div>
+
+      <label>切寸リスト（1行=長さ。数量は x3, *3, ,3 などで指定可）
+        <textarea id="pieces" rows="10" placeholder="例\n4000\n1000 x 2\n500\n345\n435"></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="loadSample" type="button">サンプル読込</button>
+        <button id="calc" class="primary" type="button">割付計算</button>
+        <button id="exportCsv" type="button">CSVエクスポート</button>
+        <span class="hint">数量書式例: 1000x3 / 1000*3 / 1000,3 / 1000 3</span>
+      </div>
+    </section>
+
+    <section id="summary" class="summary hidden"></section>
+    <section id="plan" class="plan hidden"></section>
+  </main>
+
+  <footer>
+    <small>First-Fit Decreasing 近似。ブラウザ上のみで処理されます。</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
